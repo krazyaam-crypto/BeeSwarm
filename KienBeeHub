@@ -1,0 +1,105 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "KienBeeHub"
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,520,0,320)
+main.Position = UDim2.new(0.3,0,0.3,0)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main)
+
+-- SIDEBAR
+local sidebar = Instance.new("Frame", main)
+sidebar.Size = UDim2.new(0,150,1,0)
+sidebar.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+-- CONTENT
+local content = Instance.new("Frame", main)
+content.Position = UDim2.new(0,150,0,0)
+content.Size = UDim2.new(1,-150,1,0)
+content.BackgroundTransparency = 1
+
+-- TITLE
+local title = Instance.new("TextLabel", content)
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "Bee Swarm Hub 🍯"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+
+-- 🌸 TELE FARM (ví dụ Sunflower)
+local farmBtn = Instance.new("TextButton", content)
+farmBtn.Position = UDim2.new(0,10,0,60)
+farmBtn.Size = UDim2.new(0,200,0,40)
+farmBtn.Text = "Go Farm (Sunflower)"
+farmBtn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+farmBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", farmBtn)
+
+farmBtn.MouseButton1Click:Connect(function()
+	if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		player.Character.HumanoidRootPart.CFrame = CFrame.new(200,5,200) -- chỉnh tọa độ field
+	end
+end)
+
+-- 🏠 TELE HIVE
+local hiveBtn = Instance.new("TextButton", content)
+hiveBtn.Position = UDim2.new(0,10,0,110)
+hiveBtn.Size = UDim2.new(0,200,0,40)
+hiveBtn.Text = "Go Hive (Convert)"
+hiveBtn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+hiveBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", hiveBtn)
+
+hiveBtn.MouseButton1Click:Connect(function()
+	if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		player.Character.HumanoidRootPart.CFrame = CFrame.new(0,5,0) -- chỉnh tọa độ hive
+	end
+end)
+
+-- 🔔 ALERT FULL
+local label = Instance.new("TextLabel", content)
+label.Position = UDim2.new(0,10,0,170)
+label.Size = UDim2.new(0,300,0,40)
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.fromRGB(255,255,0)
+label.Font = Enum.Font.GothamBold
+label.TextScaled = true
+label.Text = "Bag: Checking..."
+
+-- CHECK BAG (giả lập)
+task.spawn(function()
+	while true do
+		task.wait(2)
+		
+		-- ⚠️ Bee Swarm không đọc trực tiếp pollen dễ → demo logic
+		local fakePercent = math.random(50,100)
+		
+		if fakePercent > 85 then
+			label.Text = "⚠️ Bag Almost Full!"
+		else
+			label.Text = "Bag OK ("..fakePercent.."%)"
+		end
+	end
+end)
+
+-- SIDEBAR
+local function tab(name,y)
+	local b=Instance.new("TextButton",sidebar)
+	b.Size=UDim2.new(1,0,0,40)
+	b.Position=UDim2.new(0,0,0,y)
+	b.Text=name
+	b.BackgroundTransparency=1
+	b.TextColor3=Color3.new(1,1,1)
+end
+
+tab("Farm",0)
+tab("Convert",40)
+tab("Boost",80)
+tab("Settings",120)
